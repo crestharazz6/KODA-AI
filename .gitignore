@@ -1,0 +1,23 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# Secrets (never upload API keys)
+.env
+.env.*
+*.key
+secrets.js
+
+# Node (in case you add it later)
+node_modules/
