@@ -1,0 +1,267 @@
+/* ===== KODA: base styles ===== */
+
+:root {
+  /* Surfaces */
+  --bg: #0f0c1d;
+  --bg-sidebar: #141027;
+  --surface: #1b1634;
+  --surface-hover: #251e46;
+  --border: #312956;
+  --code-bg: #0a0815;
+
+  /* Text */
+  --text: #f1eefc;
+  --text-muted: #a9a2c9;
+
+  /* Brand */
+  --purple: #8b5cf6;
+  --teal: #14b8a6;
+  --teal-light: #5eead4;
+  --danger: #fb7185;
+  --gradient: linear-gradient(135deg, #7c3aed 0%, #0d9488 100%);
+  --gradient-text: linear-gradient(135deg, #c4b5fd 0%, #5eead4 100%);
+
+  /* Code syntax colors */
+  --syn-keyword: #c4b5fd;
+  --syn-string: #86efac;
+  --syn-number: #fdba74;
+  --syn-comment: #7c769c;
+  --syn-function: #5eead4;
+  --syn-tag: #f9a8d4;
+
+  /* Shape and motion */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --glow: 0 8px 28px rgba(124, 58, 237, 0.35);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Fonts */
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --font-code: "Cascadia Code", "Fira Code", Consolas, Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+/* ===== Reset ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--teal-light);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal-light);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+/* ===== Scrollbar ===== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ===== Logo ===== */
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  color: #fff;
+  background: var(--gradient);
+  box-shadow: var(--glow);
+  user-select: none;
+}
+
+.logo-small {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  border-radius: 12px;
+}
+
+.logo-large {
+  width: 82px;
+  height: 82px;
+  font-size: 44px;
+  border-radius: 26px;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ===== Buttons ===== */
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  font-size: 17px;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--surface-hover);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s, background 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--gradient);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--glow);
+}
+
+.btn-danger {
+  color: var(--danger);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+}
+
+.btn-danger:hover {
+  background: rgba(251, 113, 133, 0.12);
+}
+
+/* ===== Helpers ===== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Animations ===== */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes bounce-dot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
