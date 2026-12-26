@@ -1,6 +1,6 @@
 /* ==========================================================
    KODA | js/voice.js
-   Mic typing, Listen button and hands-free voice chat.
+   Listen button and hands-free voice chat.
    Uses the browser's own speech features. Loads after app.js.
    ========================================================== */
 
@@ -31,9 +31,11 @@
   }
 
   const langBtn = makeButton('icon-btn', LANGS[0].label, 'Change voice language');
-  const micBtn = makeButton('icon-btn', '🎤', 'Speak your message');
   const callBtn = makeButton('icon-btn', '🎧', 'Start voice chat');
-  sendBtn.before(langBtn, micBtn, callBtn);
+  sendBtn.before(langBtn, callBtn);
+
+  // Ask the phone to load its voices early
+  if (synth && synth.getVoices) synth.getVoices();
 
   function supported() {
     if (Recognition && synth) return true;
@@ -46,7 +48,6 @@
     if (!mic) return;
     const old = mic;
     mic = null;
-    micBtn.textContent = '🎤';
     old.abort();
   }
 
@@ -72,8 +73,7 @@
     recognition.onend = () => {
       if (mic !== recognition) return;
       mic = null;
-      micBtn.textContent = '🎤';
-      onDone(heard.trim(), problem);
+        onDone(heard.trim(), problem);
     };
 
     try {
@@ -137,23 +137,29 @@
       return;
     }
 
-    pieces.forEach((piece, i) => {
-      const speech = new SpeechSynthesisUtterance(piece);
-      speech.lang = voice ? voice.lang : (nepali ? 'ne-NP' : 'en-US');
-      if (voice) speech.voice = voice;
-      if (i === pieces.length - 1) {
-        speech.onend = finish;
-        speech.onerror = finish;
-      }
-      synth.speak(speech);
-    });
+    // Chrome can stay silent if we speak right after cancel()
+    setTimeout(() => {
+      if (run !== speechRun) return;
+      synth.resume();
 
-    // Some phones never report the end, so check it too
-    let quiet = 0;
-    speechTimer = setInterval(() => {
-      quiet = synth.speaking || synth.pending ? 0 : quiet + 1;
-      if (quiet >= 4) finish();
-    }, 500);
+      pieces.forEach((piece, i) => {
+        const speech = new SpeechSynthesisUtterance(piece);
+        speech.lang = voice ? voice.lang : (nepali ? 'ne-NP' : 'en-US');
+        if (voice) speech.voice = voice;
+        if (i === pieces.length - 1) {
+          speech.onend = finish;
+          speech.onerror = finish;
+        }
+        synth.speak(speech);
+      });
+
+      // Some phones never report the end, so check it too
+      let quiet = 0;
+      speechTimer = setInterval(() => {
+        quiet = synth.speaking || synth.pending ? 0 : quiet + 1;
+        if (quiet >= 4) finish();
+      }, 500);
+    }, 200);
   }
 
   /* ---------- Voice chat screen ---------- */
@@ -262,26 +268,7 @@
     if (status.textContent !== 'Thinking…') hearYou();
   });
 
-  /* ---------- Mic button and language ---------- */
-  micBtn.addEventListener('click', () => {
-    if (!supported()) return;
-    if (mic) {
-      stopMic();
-      return;
-    }
-    const before = input.value.trim();
-    listen(
-      (words) => {
-        input.value = (before ? before + ' ' : '') + words;
-        input.dispatchEvent(new Event('input'));
-      },
-      (words, problem) => {
-        if (!words) UI.showToast(micProblem(problem));
-      }
-    );
-    if (mic) micBtn.textContent = '⏹️';
-  });
-
+  /* ---------- Language button ---------- */
   langBtn.addEventListener('click', () => {
     stopMic();
     langIndex = (langIndex + 1) % LANGS.length;
