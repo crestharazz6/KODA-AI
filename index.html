@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0f0c1d">
+  <meta name="description" content="KODA, Your Coding Sathi. An AI chat app for coding help.">
+  <title>KODA | Your Coding Sathi</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Chat history">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="logo logo-small" aria-hidden="true">K</div>
+          <div class="brand-text">
+            <span class="brand-name">KODA</span>
+            <span class="brand-tagline">Your Coding Sathi</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn sidebar-close" id="closeSidebarBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <button type="button" class="new-chat-btn" id="newChatBtn">
+        <span aria-hidden="true">＋</span> New Chat
+      </button>
+
+      <nav class="history">
+        <h2 class="history-title">Your chats</h2>
+        <ul class="history-list" id="historyList"></ul>
+        <p class="history-empty" id="historyEmpty">No chats yet. Start one below.</p>
+      </nav>
+
+      <button type="button" class="settings-btn" id="settingsBtn">
+        <span aria-hidden="true">⚙️</span> Settings
+        <span class="key-status" id="keyStatus">No key</span>
+      </button>
+    </aside>
+
+    <div class="overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- Main area -->
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <span class="topbar-title" id="chatTitle">New Chat</span>
+        <label class="model-picker">
+          <span class="sr-only">Choose model</span>
+          <select id="modelSelect"></select>
+        </label>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll">
+
+        <!-- Welcome screen -->
+        <div class="welcome" id="welcomeScreen">
+          <div class="logo logo-large" aria-hidden="true">K</div>
+          <h1 class="welcome-title">KODA</h1>
+          <p class="welcome-tagline">Your Coding Sathi</p>
+
+          <div class="suggestions">
+            <button type="button" class="suggestion-card" data-prompt="Write code for me. First ask me what I want to make and which language.">
+              <span class="suggestion-icon" aria-hidden="true">💻</span>
+              <span class="suggestion-title">Write code for me</span>
+              <span class="suggestion-desc">Any language, complete and working</span>
+            </button>
+            <button type="button" class="suggestion-card" data-prompt="Fix my bug. Ask me to paste my code and the error message.">
+              <span class="suggestion-icon" aria-hidden="true">🐞</span>
+              <span class="suggestion-title">Fix my bug</span>
+              <span class="suggestion-desc">Paste the error, get a fix</span>
+            </button>
+            <button type="button" class="suggestion-card" data-prompt="Help me build a website. Ask me what kind of website I need.">
+              <span class="suggestion-icon" aria-hidden="true">🌐</span>
+              <span class="suggestion-title">Build a website</span>
+              <span class="suggestion-desc">From idea to finished pages</span>
+            </button>
+            <button type="button" class="suggestion-card" data-prompt="Malai Roman Nepali ma bujhaideu. Pahila kun topic bujhna chahanchhu bhanera sodha.">
+              <span class="suggestion-icon" aria-hidden="true">🇳🇵</span>
+              <span class="suggestion-title">Explain in Nepali</span>
+              <span class="suggestion-desc">Sajilo bhasama, sathi jastai</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages are added here by JavaScript -->
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer">
+        <div class="composer-box">
+          <textarea id="messageInput" rows="1" placeholder="Ask KODA anything..." aria-label="Message KODA"></textarea>
+          <button type="button" class="send-btn" id="sendBtn" aria-label="Send message" disabled>➤</button>
+        </div>
+        <p class="composer-hint">Enter to send, Shift+Enter for a new line. KODA can make mistakes, so test your code.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings popup -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Settings</h2>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Close settings">✕</button>
+      </div>
+
+      <label class="field-label" for="apiKeyInput">Gemini API key</label>
+      <div class="key-field">
+        <input type="password" id="apiKeyInput" placeholder="Paste your API key" autocomplete="off" spellcheck="false">
+        <button type="button" class="icon-btn" id="toggleKeyBtn" aria-label="Show or hide key">👁️</button>
+      </div>
+      <p class="field-help">
+        Get a key from
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
+        It is saved in this browser only, so don’t save it on a shared computer.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="removeKeyBtn">Remove key</button>
+        <button type="button" class="btn btn-primary" id="saveKeyBtn">Save key</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Order matters: each file uses the ones above it -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/highlight.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
