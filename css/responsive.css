@@ -1,0 +1,134 @@
+/* ===== KODA: responsive design ===== */
+
+/* Tablet and mobile: sidebar slides in */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: min(84vw, 300px);
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.3s var(--ease), visibility 0.3s;
+  }
+
+  .sidebar.open {
+    visibility: visible;
+    transform: translateX(0);
+    box-shadow: var(--shadow);
+  }
+
+  .sidebar-close,
+  .menu-btn {
+    display: inline-grid;
+  }
+
+  /* No hover on touch screens, so always show delete */
+  .history-delete {
+    opacity: 1;
+  }
+
+  .topbar {
+    padding: 8px 10px;
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+
+  .composer {
+    padding: 6px 10px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .messages {
+    padding: 18px 12px;
+  }
+}
+
+/* Phones */
+@media (max-width: 520px) {
+  .welcome {
+    justify-content: flex-start;
+    padding: 24px 14px;
+  }
+
+  .logo-large {
+    width: 64px;
+    height: 64px;
+    font-size: 34px;
+    border-radius: 20px;
+  }
+
+  .welcome-title {
+    margin-top: 12px;
+    font-size: 32px;
+  }
+
+  .suggestions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .suggestion-card {
+    padding: 12px;
+  }
+
+  .suggestion-title {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .suggestion-desc {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .model-picker select {
+    max-width: 140px;
+    font-size: 12px;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+    border-radius: 9px;
+  }
+
+  .message {
+    gap: 8px;
+  }
+
+  .message.user .bubble {
+    max-width: 90%;
+  }
+
+  .composer-hint {
+    display: none;
+  }
+}
+
+/* Very small phones: cards in one column */
+@media (max-width: 330px) {
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Short screens (landscape phones) */
+@media (max-height: 500px) {
+  .welcome {
+    justify-content: flex-start;
+    padding-top: 16px;
+  }
+
+  .logo-large {
+    display: none;
+  }
+
+  .composer-hint {
+    display: none;
+  }
+}
